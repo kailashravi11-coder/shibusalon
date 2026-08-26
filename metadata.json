@@ -1,0 +1,6 @@
+{
+  "name": "Shibu Salon & Academy",
+  "description": "Premium luxury salon and beauty academy in Jamshedpur, Jharkhand.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", sans-serif;
+  --font-serif: "Playfair Display", serif;
+  --color-gold: #C5A059;
+  --color-gold-light: #D5B67A;
+  --color-gold-dark: #A48344;
+  --color-obsidian: #0A0A0A;
+  --color-charcoal: #121212;
+  --color-ash: #1A1A1A;
+  --color-parchment: #E0D7C6;
+}
+
+@utility ps-drop-shadow {
+  text-shadow: 6px 9px 8px rgba(0,0,0,0.9);
+}
+
+@utility perspective-1000 {
+  perspective: 1000px;
+}
+
+@utility preserve-3d {
+  transform-style: preserve-3d;
+}
+
+@utility backface-hidden {
+  backface-visibility: hidden;
+}
+
+body {
+  background-color: var(--color-obsidian);
+  color: var(--color-parchment);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.custom-date-input::-webkit-calendar-picker-indicator,
+.custom-time-input::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    cursor: pointer;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(0,0,0,0.2);
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(197, 160, 0, 0.4);
+  border-radius: 10px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(197, 160, 0, 0.8);
+}
