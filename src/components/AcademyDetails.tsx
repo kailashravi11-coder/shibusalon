@@ -61,11 +61,10 @@ export default function AcademyDetails({ onBack }: AcademyDetailsProps) {
           loop 
           muted 
           playsInline 
-          className="fixed top-0 left-0 w-full h-full object-cover opacity-30 mix-blend-luminosity"
+          className="fixed top-0 left-0 w-full h-full object-cover opacity-100 contrast-125"
         >
           <source src="/academy-video.mp4" type="video/mp4" />
         </video>
-        <div className="fixed inset-0 bg-black/70" />
       </div>
 
       <div className="relative z-10">

@@ -4,9 +4,11 @@ interface AnimatedTaglineProps {
   text: string;
   delay?: number;
   className?: string;
+  colorHex?: string;
+  shadowClass?: string;
 }
 
-export default function AnimatedTagline({ text, delay = 0, className = "" }: AnimatedTaglineProps) {
+export default function AnimatedTagline({ text, delay = 0, className = "", colorHex = "#C5A000", shadowClass = "ps-drop-shadow" }: AnimatedTaglineProps) {
   const words = text.split(" ");
   
   const container = {
@@ -49,7 +51,8 @@ export default function AnimatedTagline({ text, delay = 0, className = "" }: Ani
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, margin: "-50px" }}
-        className="flex flex-wrap justify-center gap-[1em] text-[#C5A000] text-[10px] uppercase font-bold ps-drop-shadow perspective-1000"
+        className={`flex flex-wrap justify-center gap-[1em] text-[10px] uppercase font-bold perspective-1000 ${shadowClass}`}
+        style={{ color: colorHex }}
       >
         {words.map((word, wordIdx) => (
           <span key={wordIdx} className="flex" style={{ letterSpacing: "0.5em" }}>
@@ -68,11 +71,11 @@ export default function AnimatedTagline({ text, delay = 0, className = "" }: Ani
 
       {/* Decorative Ornate Line */}
       <div className="flex items-center justify-center gap-1.5 mt-3 w-full max-w-[200px]">
-        <div className="h-[2px] flex-1 bg-gradient-to-r from-transparent to-[#C5A000]"></div>
-        <div className="w-1.5 h-1.5 rotate-45 bg-[#C5A000] drop-shadow-[0_0_5px_rgba(197,160,0,0.5)]"></div>
-        <div className="w-2.5 h-2.5 rotate-45 border-[2px] border-[#C5A000] drop-shadow-[0_0_5px_rgba(197,160,0,0.5)]"></div>
-        <div className="w-1.5 h-1.5 rotate-45 bg-[#C5A000] drop-shadow-[0_0_5px_rgba(197,160,0,0.5)]"></div>
-        <div className="h-[2px] flex-1 bg-gradient-to-l from-transparent to-[#C5A000]"></div>
+        <div className="h-[2px] flex-1 bg-gradient-to-r from-transparent" style={{ '--tw-gradient-to': `${colorHex} 100%` } as any}></div>
+        <div className="w-1.5 h-1.5 rotate-45 drop-shadow-[0_0_5px_rgba(197,160,0,0.5)]" style={{ backgroundColor: colorHex }}></div>
+        <div className="w-2.5 h-2.5 rotate-45 border-[2px] drop-shadow-[0_0_5px_rgba(197,160,0,0.5)]" style={{ borderColor: colorHex }}></div>
+        <div className="w-1.5 h-1.5 rotate-45 drop-shadow-[0_0_5px_rgba(197,160,0,0.5)]" style={{ backgroundColor: colorHex }}></div>
+        <div className="h-[2px] flex-1 bg-gradient-to-l from-transparent" style={{ '--tw-gradient-to': `${colorHex} 100%` } as any}></div>
       </div>
     </div>
   );

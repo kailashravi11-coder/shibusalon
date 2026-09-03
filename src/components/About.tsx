@@ -10,8 +10,9 @@ export default function About() {
     offset: ["start end", "end start"]
   });
 
-  const imgY = useTransform(scrollYProgress, [0, 1], ["-15%", "15%"]);
-  const imgRotate = useTransform(scrollYProgress, [0, 1], [-5, 5]);
+  const imgY = useTransform(scrollYProgress, [0, 1], ["-5%", "5%"]);
+  const imgScale = useTransform(scrollYProgress, [0, 1], [0.95, 1.05]);
+  
   return (
     <section ref={containerRef} className="relative bg-obsidian border-b border-parchment/10 overflow-hidden font-serif" id="about">
       <div className="flex flex-col md:flex-row w-full min-h-screen">
@@ -23,29 +24,26 @@ export default function About() {
             loop 
             muted 
             playsInline 
-            className="absolute inset-0 w-full h-full object-cover opacity-70 contrast-125 z-0"
+            className="absolute inset-0 w-full h-full object-cover opacity-100 contrast-125 z-0"
           >
             <source src="/about-video.mp4" type="video/mp4" />
           </video>
           
           {/* Image Overlay */}
-          <div className="absolute inset-0 p-4 md:p-6 lg:p-8 flex items-center justify-center z-10 pointer-events-none perspective-1000">
+          <div className="absolute inset-0 p-4 md:p-6 lg:p-8 flex items-center justify-center z-10 pointer-events-none">
             <motion.div 
-              style={{ y: imgY, rotateZ: imgRotate }}
-              initial={{ opacity: 0, scale: 0.8, rotateX: 30 }}
-              whileInView={{ opacity: 1, scale: 1, rotateX: 0 }}
+              style={{ y: imgY, scale: imgScale }}
+              initial={{ opacity: 0, scale: 0.9 }}
+              whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 1.2, type: "spring", bounce: 0.4 }}
-              className="relative w-full max-w-[320px] sm:max-w-[400px] md:max-w-md lg:max-w-lg aspect-[3/4] pointer-events-auto group md:ml-auto md:mr-10 lg:mr-16 drop-shadow-[0_30px_60px_rgba(0,0,0,0.8)] preserve-3d"
+              transition={{ duration: 1.2, ease: "easeOut" }}
+              className="relative w-full max-w-[320px] sm:max-w-[400px] md:max-w-md lg:max-w-lg aspect-[3/4] pointer-events-auto group md:ml-auto md:mr-10 lg:mr-16 drop-shadow-[0_30px_60px_rgba(0,0,0,0.8)]"
             >
-              <TiltWrapper maxRotation={15} scale={1.05} className="w-full h-full preserve-3d">
-                <img 
-                  src="/about-image.png.png" 
-                  alt="About Shibu Salon" 
-                  style={{ transform: "translateZ(50px)" }}
-                  className="w-full h-full object-cover object-[20%_50%] border-[6px] border-[#d8b042] transition-transform duration-1000"
-                />
-              </TiltWrapper>
+              <img 
+                src="/about-image.png.png" 
+                alt="About Shibu Salon" 
+                className="w-full h-full object-cover object-[20%_50%] border-[6px] border-[#d8b042] transition-transform duration-700 hover:scale-[1.03]"
+              />
             </motion.div>
           </div>
 
@@ -62,11 +60,10 @@ export default function About() {
               loop 
               muted 
               playsInline 
-              className="w-full h-full object-cover opacity-40 mix-blend-luminosity origin-center"
+              className="w-full h-full object-cover opacity-100 contrast-125 origin-center"
             >
               <source src="/academy-video.mp4" type="video/mp4" />
             </motion.video>
-            <div className="absolute inset-0 bg-black/70" />
           </div>
 
            <motion.div

@@ -37,16 +37,17 @@ export default function FAQ() {
     <section className="relative py-24 px-6 bg-[#0A0A0A] border-b border-parchment/10 font-serif overflow-hidden" id="faq">
       {/* Background Video */}
       <div className="absolute inset-0 w-full h-full pointer-events-none z-0">
-        <video 
-          autoPlay 
-          loop 
-          muted 
-          playsInline 
-          className="w-full h-full object-cover opacity-40 mix-blend-luminosity"
-        >
-          <source src="/academy-video.mp4" type="video/mp4" />
-        </video>
-        <div className="absolute inset-0 bg-black/70" />
+        <div className="sticky top-0 w-full h-screen">
+          <video 
+            autoPlay 
+            loop 
+            muted 
+            playsInline 
+            className="w-full h-full object-cover opacity-100 contrast-125"
+          >
+            <source src="/academy-video.mp4" type="video/mp4" />
+          </video>
+        </div>
       </div>
 
       <div className="max-w-4xl mx-auto relative z-10">

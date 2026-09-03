@@ -35,7 +35,7 @@ export default function Services() {
           loop 
           muted 
           playsInline 
-          className="w-full h-full object-cover"
+          className="w-full h-full object-cover contrast-125"
         >
           <source src="/gallery-video.mp4" type="video/mp4" />
         </video>
@@ -62,7 +62,7 @@ export default function Services() {
               className="group cursor-pointer flex flex-col perspective-1000"
             >
               <TiltWrapper maxRotation={15} scale={1.02} className="h-full flex flex-col preserve-3d">
-                <div className="relative h-[400px] mb-6 overflow-hidden shadow-[0_20px_40px_rgba(0,0,0,0.4)] border-[6px] border-[#C5A000]" style={{ transform: "translateZ(30px)" }}>
+                <div className="relative h-[160px] md:h-[400px] mb-2 md:mb-6 overflow-hidden shadow-[0_20px_40px_rgba(0,0,0,0.4)] border-[2px] md:border-[6px] border-[#C5A000]" style={{ transform: "translateZ(30px)" }}>
                   <img 
                     src={svc.image} 
                     alt={svc.title}
@@ -70,9 +70,9 @@ export default function Services() {
                   />
                   <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors duration-500" />
                 </div>
-                <div style={{ transform: "translateZ(50px)" }}>
-                  <h3 className="text-xl text-[#C5A000] mb-2 tracking-wide font-bold drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]">{svc.title}</h3>
-                  <p className="text-[#600000] font-sans font-bold text-[15px] leading-relaxed">{svc.desc}</p>
+                <div className="px-4 text-center md:px-0 md:text-left flex flex-col items-center md:items-start" style={{ transform: "translateZ(50px)" }}>
+                  <h3 className="text-[15px] md:text-xl text-[#C5A000] mb-1 md:mb-2 tracking-wide font-bold drop-shadow-[0_1px_2px_rgba(0,0,0,0.8)]">{svc.title}</h3>
+                  <p className="text-[#600000] font-sans font-bold text-[11px] md:text-[15px] leading-snug md:leading-relaxed max-w-[260px] md:max-w-none">{svc.desc}</p>
                 </div>
               </TiltWrapper>
             </motion.div>

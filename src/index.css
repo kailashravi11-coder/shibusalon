@@ -10,6 +10,7 @@
   --color-charcoal: #121212;
   --color-ash: #1A1A1A;
   --color-parchment: #E0D7C6;
+  --color-burgundy: #8B0000;
 }
 
 @utility ps-drop-shadow {

@@ -21,7 +21,7 @@ export default function Gallery() {
           loop 
           muted 
           playsInline 
-          className="w-full h-full object-cover"
+          className="w-full h-full object-cover contrast-125"
         >
           <source src="/gallery-video.mp4" type="video/mp4" />
         </video>
